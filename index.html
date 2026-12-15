@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf0fb">
+    <meta name="description" content="JDG Autopilot is an independent bookkeeping software project for Polish sole proprietors, currently in internal testing.">
+    <title>JDG Autopilot — Bookkeeping for Polish sole proprietors</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1b2841;
+        --muted: #394e6e;
+        --blue: #1653b8;
+        --line: #c9d4e6;
+        --surface: rgb(255 255 255 / 68%);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background-color: #eaf0fb;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(115deg, #dce7f8 0%, #e8eefb 30%, #eef0fb 57%, #fff0e2 100%);
+        line-height: 1.65;
+      }
+
+      .shell {
+        width: min(100% - 2.5rem, 66rem);
+        margin-inline: auto;
+      }
+
+      header, footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem 1.5rem;
+        padding-block: 1.5rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: .65rem;
+        font-weight: 720;
+        letter-spacing: -.025em;
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: .8rem;
+        background: var(--blue);
+        color: #fff;
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+
+      a { color: #13499f; text-underline-offset: .2em; }
+      a:hover { color: var(--ink); }
+      a:focus-visible { outline: 2px solid var(--blue); outline-offset: .3rem; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(2rem, 5vw, 4.5rem);
+        padding-block: clamp(3rem, 8vw, 6.5rem);
+      }
+
+      h1, h2, p { margin: 0; }
+
+      h1 {
+        max-width: 13ch;
+        font-size: clamp(2.5rem, 5.3vw, 4.75rem);
+        line-height: 1.06;
+        letter-spacing: -.06em;
+        text-wrap: balance;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+        line-height: 1.3;
+        letter-spacing: -.03em;
+      }
+
+      p, dd { color: var(--muted); }
+
+      .intro {
+        margin-block-start: 1.25rem;
+        max-width: 45ch;
+        font-size: 1.12rem;
+      }
+
+      .panel {
+        border: 1px solid rgb(255 255 255 / 92%);
+        border-radius: 1.75rem;
+        padding: clamp(1.25rem, 3.2vw, 2rem);
+        background: var(--surface);
+        box-shadow: 0 .75rem 2rem rgb(27 40 65 / 6%);
+      }
+
+      .status { margin-block-start: .65rem; }
+
+      dl { margin: 1.25rem 0 0; }
+
+      dl div {
+        padding-block: .8rem;
+        border-top: 1px solid var(--line);
+      }
+
+      dl div:last-child { padding-bottom: 0; }
+      dt { font-weight: 640; }
+      dd { margin: .15rem 0 0; font-size: .95rem; }
+
+      .overview {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .overview p { margin-block-start: .65rem; max-width: 55ch; }
+
+      footer {
+        margin-block-start: 2.5rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: .9rem;
+      }
+
+      @media (max-width: 45rem) {
+        .hero, .overview { grid-template-columns: minmax(0, 1fr); }
+        .hero { padding-block-start: 2.25rem; }
+      }
+
+      @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+        .panel { background: white; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell">
+      <div class="brand"><span class="mark" aria-hidden="true">j.</span> JDG Autopilot</div>
+      <a href="#po-polsku" lang="pl">Po polsku</a>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="main-heading">
+        <div>
+          <h1 id="main-heading">Bookkeeping for Polish sole proprietors</h1>
+          <p class="intro">JDG Autopilot is independent software in development for people who run their own business in Poland. It brings invoices, monthly settlements and payments into one place.</p>
+        </div>
+        <section class="panel" aria-labelledby="status-heading">
+          <h2 id="status-heading">Project status</h2>
+          <p class="status">Pre-launch. Currently in internal testing with synthetic data.</p>
+          <dl>
+            <div>
+              <dt>Invoices and payments</dt>
+              <dd>Review income and expenses and match transfers to invoices.</dd>
+            </div>
+            <div>
+              <dt>Monthly settlements</dt>
+              <dd>Review PIT, VAT and ZUS amounts calculated by the application.</dd>
+            </div>
+          </dl>
+        </section>
+      </section>
+
+      <div class="overview">
+        <section class="panel" aria-labelledby="ai-heading">
+          <h2 id="ai-heading">AI assistant</h2>
+          <p>We are testing an assistant that explains figures already calculated by the application, summarizes official guidance and helps users navigate the product.</p>
+        </section>
+        <section class="panel" id="po-polsku" lang="pl" aria-labelledby="polish-heading">
+          <h2 id="polish-heading">O projekcie</h2>
+          <p>JDG Autopilot to rozwijana aplikacja do samodzielnej księgowości jednoosobowej działalności w Polsce. Łączy faktury, płatności i miesięczne rozliczenia PIT, VAT i ZUS. Obecnie testujemy ją wewnętrznie na danych fikcyjnej firmy.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="shell">
+      <p>JDG Autopilot · Independent software project in Poland</p>
+      <a href="https://github.com/psumara">Developer profile on GitHub</a>
+    </footer>
+  </body>
+</html>
